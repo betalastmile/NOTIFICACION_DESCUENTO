@@ -227,8 +227,9 @@
 //  REGISTRO_URL: /exec del Apps Script que GUARDA el registro y las evidencias
 //              (Code_descuentos.gs → hoja DESCUENTOS + carpeta de Drive).
 //  WHATSAPP: destinatarios del aviso (teléfono a 10 dígitos). Vacío = sin aviso.
-//  Listas "areas", "motivos_descuento" y "medios_descuento": si LISTAS_URL las envía
-//  se muestran como lista desplegable; mientras estén vacías el campo acepta texto libre.
+//  Listas "motivos_descuento" y "medios_descuento": fijas en este archivo.
+//  Lista "areas": si LISTAS_URL la envía
+//  se muestra como lista desplegable; mientras esté vacía el campo acepta texto libre.
 // =============================================
 var CONFIG = {
   LISTAS_URL: "https://script.google.com/macros/s/AKfycbxztZXOCHbBdm2ykGXzmzjfncSlMnuA-gDLtFvUP8Bpp6WFvdmDD_eH8oZZQLKsBQ/exec",
@@ -252,8 +253,8 @@ function setStatus(msg, cls) { var el = $("statusMsg"); el.textContent = msg; el
 var LISTAS = {
   proyectos: ["BODEGA AURRERA","CHEDRAUI","HEB","MELI","SAMS","WALMART EXPRESS","WALMART SUPERCENTER"],
   areas: [],               // texto libre hasta que Sheets envíe la lista
-  motivos_descuento: [],
-  medios_descuento: []
+  motivos_descuento: ["PERDIDA DE TOKA","PERDIDA DE INSUMOS DEL CLIENTE","DAÑO A UNIDAD BETA","PERDIDA DE TPV","PERDIDA DE AUTOPARTES","MULTAS","INFRACCIONES","DAÑO A PROPIEDAD AJENA","OTRO"],
+  medios_descuento: ["NÓMINA","BONO"]
 };
 
 function normP(s) { return String(s).toUpperCase().replace(/[^A-Z0-9]/g, ""); }   // ignora espacios y guiones
@@ -406,7 +407,7 @@ $("monto").addEventListener("input", function () {
 function cargarListas() {
   if (!CONFIG.LISTAS_URL) return;
   fetch(CONFIG.LISTAS_URL).then(function (r) { return r.json(); }).then(function (d) {
-    ["areas", "motivos_descuento", "medios_descuento"].forEach(function (k) {   // opcionales: si no llegan, texto libre
+    ["areas"].forEach(function (k) {   // opcionales: si no llegan, texto libre
       if (Array.isArray(d[k]) && d[k].length) LISTAS[k] = d[k];
     });
   }).catch(function () {});
